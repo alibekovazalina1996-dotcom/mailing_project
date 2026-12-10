@@ -1,0 +1,37 @@
+{% extends 'mailing/base.html' %}
+{% block content %}
+<h1>Главная</h1>
+<div style="display: flex; gap: 20px; margin-bottom: 20px;">
+    <div style="background: #e3f2fd; padding: 20px; border-radius: 5px; flex: 1;">
+        <h3>Всего рассылок</h3>
+        <p style="font-size: 32px; margin: 0;">{{ total_mailings }}</p>
+    </div>
+    <div style="background: #e8f5e9; padding: 20px; border-radius: 5px; flex: 1;">
+        <h3>Активных рассылок</h3>
+        <p style="font-size: 32px; margin: 0;">{{ active_mailings }}</p>
+    </div>
+    <div style="background: #fff3e0; padding: 20px; border-radius: 5px; flex: 1;">
+        <h3>Уникальных получателей</h3>
+        <p style="font-size: 32px; margin: 0;">{{ total_clients }}</p>
+    </div>
+</div>
+
+<h2>Рассылки</h2>
+<table>
+    <tr><th>ID</th><th>Начало</th><th>Конец</th><th>Статус</th><th>Действия</th></tr>
+    {% for mailing in mailings %}
+    <tr>
+        <td>{{ mailing.pk }}</td>
+        <td>{{ mailing.start_time }}</td>
+        <td>{{ mailing.end_time }}</td>
+        <td>{{ mailing.status }}</td>
+        <td>
+            <a href="{% url 'mailing_detail' mailing.pk %}" class="btn">Открыть</a>
+            <a href="{% url 'mailing_send' mailing.pk %}" class="btn btn-success">Отправить</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">Рассылок пока нет.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'mailing/base.html' %}
+{% block content %}
+<h1>Сообщения</h1>
+<a href="{% url 'message_create' %}" class="btn btn-success">Добавить сообщение</a>
+<table>
+    <tr><th>Тема</th><th>Тело</th><th>Действия</th></tr>
+    {% for message in messages %}
+    <tr>
+        <td>{{ message.subject }}</td>
+        <td>{{ message.body|truncatechars:50 }}</td>
+        <td>
+            <a href="{% url 'message_update' message.pk %}" class="btn">Изменить</a>
+            <a href="{% url 'message_delete' message.pk %}" class="btn btn-danger">Удалить</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">Сообщений пока нет.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

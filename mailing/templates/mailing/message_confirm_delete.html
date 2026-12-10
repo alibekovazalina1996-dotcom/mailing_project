@@ -1,0 +1,10 @@
+{% extends 'mailing/base.html' %}
+{% block content %}
+<h1>Удалить сообщение?</h1>
+<p>{{ object }}</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a href="{% url 'message_list' %}" class="btn">Отмена</a>
+</form>
+{% endblock %}

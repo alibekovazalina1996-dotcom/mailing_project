@@ -1,0 +1,16 @@
+{% extends 'mailing/base.html' %}
+{% block content %}
+<h1>Рассылка #{{ mailing.pk }}</h1>
+<p><strong>Начало:</strong> {{ mailing.start_time }}</p>
+<p><strong>Конец:</strong> {{ mailing.end_time }}</p>
+<p><strong>Статус:</strong> {{ mailing.status }}</p>
+<p><strong>Сообщение:</strong> {{ mailing.message.subject }}</p>
+<p><strong>Получатели:</strong></p>
+<ul>
+    {% for client in mailing.recipients.all %}
+    <li>{{ client }}</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'mailing_send' mailing.pk %}" class="btn btn-success">Отправить рассылку</a>
+<a href="{% url 'mailing_list' %}" class="btn">Назад</a>
+{% endblock %}

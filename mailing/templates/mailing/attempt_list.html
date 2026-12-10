@@ -1,0 +1,17 @@
+{% extends 'mailing/base.html' %}
+{% block content %}
+<h1>Попытки рассылок</h1>
+<table>
+    <tr><th>Дата</th><th>Статус</th><th>Ответ сервера</th><th>Рассылка</th></tr>
+    {% for attempt in attempts %}
+    <tr>
+        <td>{{ attempt.attempt_time }}</td>
+        <td>{{ attempt.status }}</td>
+        <td>{{ attempt.server_response }}</td>
+        <td>{{ attempt.mailing }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">Попыток пока нет.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

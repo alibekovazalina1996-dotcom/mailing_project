@@ -1,0 +1,20 @@
+{% extends 'mailing/base.html' %}
+{% block content %}
+<h1>Пользователи</h1>
+<table>
+    <tr><th>ID</th><th>Логин</th><th>Email</th><th>Активен</th><th>Действия</th></tr>
+    {% for u in users %}
+    <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.is_active }}</td>
+        <td>
+            <a href="{% url 'toggle_user_block' u.pk %}" class="btn">
+                {% if u.is_active %}Заблокировать{% else %}Разблокировать{% endif %}
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

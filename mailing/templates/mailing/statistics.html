@@ -1,0 +1,22 @@
+{% extends 'mailing/base.html' %}
+{% block content %}
+<h1>Статистика</h1>
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+    <div style="background: #e3f2fd; padding: 20px; border-radius: 5px; flex: 1; min-width: 200px;">
+        <h3>Всего попыток</h3>
+        <p style="font-size: 32px; margin: 0;">{{ total_attempts }}</p>
+    </div>
+    <div style="background: #e8f5e9; padding: 20px; border-radius: 5px; flex: 1; min-width: 200px;">
+        <h3>Успешных</h3>
+        <p style="font-size: 32px; margin: 0;">{{ success_attempts }}</p>
+    </div>
+    <div style="background: #ffebee; padding: 20px; border-radius: 5px; flex: 1; min-width: 200px;">
+        <h3>Неуспешных</h3>
+        <p style="font-size: 32px; margin: 0;">{{ failed_attempts }}</p>
+    </div>
+    <div style="background: #fff3e0; padding: 20px; border-radius: 5px; flex: 1; min-width: 200px;">
+        <h3>Сообщений отправлено</h3>
+        <p style="font-size: 32px; margin: 0;">{{ total_messages_sent }}</p>
+    </div>
+</div>
+{% endblock %}

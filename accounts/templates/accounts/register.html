@@ -1,0 +1,13 @@
+{% extends 'mailing/base.html' %}
+{% block content %}
+<h1>Регистрация</h1>
+<form method="post">
+    {% csrf_token %}
+    <p><label>Имя пользователя:</label><input type="text" name="username" required></p>
+    <p><label>Email:</label><input type="email" name="email" required></p>
+    <p><label>Пароль:</label><input type="password" name="password" required></p>
+    <p><label>Повторите пароль:</label><input type="password" name="password2" required></p>
+    <button type="submit" class="btn btn-success">Зарегистрироваться</button>
+</form>
+<p><a href="{% url 'login' %}">Уже есть аккаунт? Войти</a></p>
+{% endblock %}

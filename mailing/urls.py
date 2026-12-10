@@ -3,6 +3,10 @@ from . import views
 
 urlpatterns = [
     path('', views.HomeView.as_view(), name='home'),
+    path('statistics/', views.StatisticsView.as_view(), name='statistics'),
+    path('users/', views.UserListView.as_view(), name='user_list'),
+    path('users/<int:pk>/toggle-block/', views.toggle_user_block, name='toggle_user_block'),
+    path('mailings/<int:pk>/toggle-disable/', views.toggle_mailing_disable, name='toggle_mailing_disable'),
 
     path('clients/', views.ClientListView.as_view(), name='client_list'),
     path('clients/create/', views.ClientCreateView.as_view(), name='client_create'),
